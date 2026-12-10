@@ -1,0 +1,16 @@
+{
+  "name": "aetherfall",
+  "version": "1.0.0",
+  "description": "Aetherfall: Echoes of the Shattered Realm - 2D pixel multiplayer prototype",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

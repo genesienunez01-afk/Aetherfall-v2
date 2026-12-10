@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Aetherfall 3D — Echoes of the Shattered Realm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Three.js WebGL Viewport (also renders live 3D rotating backdrop on menu) -->
+  <div id="viewport"></div>
+  <!-- Floating 3D world labels & damage numbers -->
+  <div id="world-labels"></div>
+
+  <!-- ================= MAIN MENU ================= -->
+  <div id="menu">
+    <div class="menu-shell">
+      <header class="brand">
+        <div class="badge">THREE.JS 3D EDITION</div>
+        <h1>AETHERFALL</h1>
+        <p class="subtitle">Echoes of the Shattered Realm</p>
+      </header>
+
+      <div class="menu-grid">
+        <!-- Left Column: Identity, Class & Weapon Path -->
+        <section class="card">
+          <div class="section-title">1. Adventurer, Class &amp; Path</div>
+          <div class="field">
+            <label for="name">Character Name</label>
+            <input id="name" maxlength="14" placeholder="Enter adventurer name..." autocomplete="off">
+          </div>
+
+          <div class="classes">
+            <button type="button" class="cls sel" data-cls="duelist">
+              <div class="cls-head">
+                <span class="cls-name">Duelist</span>
+                <span class="cls-tag">AGILITY</span>
+              </div>
+              <p>Swift blade strikes, Quickstep &amp; Riposte counters.</p>
+            </button>
+
+            <button type="button" class="cls" data-cls="mage">
+              <div class="cls-head">
+                <span class="cls-name">Mage</span>
+                <span class="cls-tag">ARCANE</span>
+              </div>
+              <p>Elemental magic, Elementalist fairies &amp; Healer support.</p>
+            </button>
+
+            <button type="button" class="cls" data-cls="ranger">
+              <div class="cls-head">
+                <span class="cls-name">Ranger</span>
+                <span class="cls-tag">PRECISION</span>
+              </div>
+              <p>Ranged firearms/bows, elemental ammo &amp; Snare Traps.</p>
+            </button>
+
+            <button type="button" class="cls" data-cls="guardian">
+              <div class="cls-head">
+                <span class="cls-name">Guardian</span>
+                <span class="cls-tag">VANGUARD</span>
+              </div>
+              <p>Heavy armor, Taunt threat control &amp; Shield Wall.</p>
+            </button>
+          </div>
+
+          <div class="field" style="margin-top: 10px;">
+            <label for="path-select">Weapon Path / Specialization</label>
+            <select id="path-select"></select>
+            <div id="path-desc" class="path-desc"></div>
+          </div>
+        </section>
+
+        <!-- Right Column: 5 Shattered Realm Regions -->
+        <section class="card">
+          <div class="section-title">2. Select Shattered Realm Region</div>
+          <div class="maps" id="map-list">
+            <button type="button" class="map-card sel" data-map="greenwood">
+              <div class="map-swatch theme-forest"></div>
+              <div class="map-info">
+                <div class="map-head">
+                  <b>Greenwood Frontier (Lv 1–10)</b>
+                  <span class="pop-pill" id="pop-greenwood">0 / 12</span>
+                </div>
+                <span>Wayfarers' Rest, multiplying Slimes &amp; evolving Goblin Scouts.</span>
+              </div>
+            </button>
+
+            <button type="button" class="map-card" data-map="hollowmere">
+              <div class="map-swatch theme-graveyard"></div>
+              <div class="map-info">
+                <div class="map-head">
+                  <b>Hollowmere Gravefields (Lv 10–20)</b>
+                  <span class="pop-pill" id="pop-hollowmere">0 / 12</span>
+                </div>
+                <span>Undead Knights with Soul Anchors, Abyssal Slimes &amp; Frost Lich.</span>
+              </div>
+            </button>
+
+            <button type="button" class="map-card" data-map="prismfall">
+              <div class="map-swatch theme-prism"></div>
+              <div class="map-info">
+                <div class="map-head">
+                  <b>Prismfall Basin (Lv 20–30)</b>
+                  <span class="pop-pill" id="pop-prismfall">0 / 12</span>
+                </div>
+                <span>Elemental spirits triggering chain synergies &amp; Verdant Wyrm.</span>
+              </div>
+            </button>
+
+            <button type="button" class="map-card" data-map="ironfang">
+              <div class="map-swatch theme-snow"></div>
+              <div class="map-info">
+                <div class="map-head">
+                  <b>Ironfang Highlands (Lv 30–40)</b>
+                  <span class="pop-pill" id="pop-ironfang">0 / 12</span>
+                </div>
+                <span>Stone Slimes, Evolved Orcs &amp; the multi-phase Glacial Dragon.</span>
+              </div>
+            </button>
+
+            <button type="button" class="map-card" data-map="ashencrown">
+              <div class="map-swatch theme-volcano"></div>
+              <div class="map-info">
+                <div class="map-head">
+                  <b>Ashen Crown (Lv 40–50)</b>
+                  <span class="pop-pill" id="pop-ashencrown">0 / 12</span>
+                </div>
+                <span>Magma Slimes, Inferno Spirits &amp; the endgame Inferno Dragon.</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="controls-preview">
+            <span><b>WASD</b> Move</span>
+            <span><b>LMB / J</b> Attack</span>
+            <span><b>RMB / Space</b> Skill 1</span>
+            <span><b>E / Shift</b> Skill 2</span>
+          </div>
+        </section>
+      </div>
+
+      <footer class="menu-footer">
+        <button type="button" id="join">ENTER THE REALM</button>
+        <div id="status"></div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ================= IN-GAME HUD ================= -->
+  <div id="hud" class="hidden">
+    <!-- Top-Left: Player Vitals & Status Indicators -->
+    <div class="hud-panel" id="self">
+      <div class="self-header">
+        <span id="s-name">Adventurer</span>
+        <span class="lvl-badge" id="s-lvl">LV 1</span>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar hp"><div id="s-hp"></div></div>
+        <span class="bar-label" id="s-hptxt">120 / 120</span>
+      </div>
+      <div class="bar-wrap small">
+        <div class="bar xp"><div id="s-xp"></div></div>
+        <span class="bar-label" id="s-xptxt">XP 0%</span>
+      </div>
+      <div id="status-badges" class="status-badges"></div>
+    </div>
+
+    <!-- Top-Center: Boss Bar with Phase & Exposure Indicator -->
+    <div class="hud-panel hidden" id="boss-bar">
+      <div class="boss-header">
+        <span class="boss-title" id="boss-name">BOSS</span>
+        <span class="boss-phase" id="boss-phase">PHASE 1</span>
+      </div>
+      <div class="bar boss"><div id="boss-hp"></div></div>
+    </div>
+
+    <!-- Top-Right: Minimap & Party Roster -->
+    <div id="top-right">
+      <div class="hud-panel minimap-box">
+        <div class="panel-head">
+          <span id="hud-map-name">Greenwood Frontier</span>
+          <button type="button" id="btn-settings" title="Settings (ESC)">&#9881;</button>
+        </div>
+        <canvas id="minimap" width="160" height="106"></canvas>
+      </div>
+
+      <div class="hud-panel" id="roster">
+        <div class="panel-head"><span>PARTY ROSTER</span><span id="party-count">1</span></div>
+        <ul id="players"></ul>
+      </div>
+    </div>
+
+    <!-- Bottom-Center: 3-Button Action Bar -->
+    <div id="skills">
+      <button type="button" class="skill-btn" id="btn-atk">
+        <div class="cd-overlay" id="btn-atk-cd"></div>
+        <div class="keybind">LMB / J</div>
+        <div class="skill-name" id="lbl-atk">Strike</div>
+      </button>
+      <button type="button" class="skill-btn accent" id="btn-s1">
+        <div class="cd-overlay" id="btn-s1-cd"></div>
+        <div class="keybind">RMB / SPACE</div>
+        <div class="skill-name" id="lbl-s1">Skill 1</div>
+      </button>
+      <button type="button" class="skill-btn accent2" id="btn-s2">
+        <div class="cd-overlay" id="btn-s2-cd"></div>
+        <div class="keybind">E / SHIFT</div>
+        <div class="skill-name" id="lbl-s2">Skill 2</div>
+      </button>
+    </div>
+
+    <!-- Bottom-Left: Combat Feed -->
+    <div id="log"></div>
+
+    <!-- Center: Downed / Revive Overlay -->
+    <div id="death" class="hidden"></div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="hidden">
+      <div class="modal-card">
+        <h3>Realm &amp; Accessibility</h3>
+        <label class="range-row">
+          <span>Camera Zoom</span>
+          <input type="range" id="cam-zoom" min="0.7" max="1.45" step="0.05" value="1">
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="toggle-shadows" checked>
+          <span>Dynamic 3D Shadows</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="toggle-shake" checked>
+          <span>Screen Shake Effects</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="toggle-cb" checked>
+          <span>High-Contrast Status Icons</span>
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="btn-resume">Resume</button>
+          <button type="button" class="danger" id="btn-leave">Change Region / Class</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="/game.js"></script>
+</body>
+</html>
